@@ -1,0 +1,145 @@
+body {
+  font: 14px/1.45 system-ui;
+  color: #193044;
+  background: #edf0ee;
+}
+#map {
+  position: fixed;
+  inset: 0;
+}
+main,
+aside,
+footer {
+  position: fixed;
+  left: 20px;
+  top: 20px;
+  width: 304px;
+  background: #fffe;
+  backdrop-filter: blur(12px);
+  border: 1px solid #fff;
+  padding: 18px;
+  border-radius: 18px;
+  box-shadow: 0 5px 26px #17334720;
+  max-height: 70vh;
+  overflow: auto;
+}
+header {
+  font-size: 22px;
+  letter-spacing: -0.7px;
+  margin-bottom: 15px;
+}
+label,
+small {
+  display: block;
+  margin-top: 10px;
+  color: #506575;
+}
+button,
+input {
+  font: inherit;
+  font-size: 13px;
+  color: inherit;
+  min-width: 0;
+  background: #eff3f5;
+  border: 0;
+  border-radius: 8px;
+  padding: 9px;
+  cursor: pointer;
+}
+input {
+  background: white;
+  border: 1px solid #d0dce1;
+  flex: 1;
+}
+.row,
+.modes {
+  display: flex;
+  gap: 5px;
+  margin-top: 9px;
+  justify-content: space-between;
+}
+.row button {
+  flex: auto;
+}
+.on,
+button:hover {
+  background: #17354b;
+  color: white;
+}
+.result {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+.modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+[aria-pressed="true"] {
+  background: #e1efec;
+  color: #165d55;
+  box-shadow: inset 0 0 0 1px #9fcfc4;
+}
+[aria-pressed="false"] {
+  text-decoration: line-through;
+}
+footer {
+  top: auto;
+  bottom: 30px;
+  padding-top: 8px;
+}
+footer button {
+  background: none;
+  border-radius: 2px;
+  padding: 5px;
+}
+aside {
+  left: auto;
+  right: 64px;
+}
+details {
+  margin: 18px 0;
+  border-top: 1px solid #dee6eb;
+  padding-top: 12px;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+p {
+  font-size: 13px;
+}
+.maplibregl-popup-content {
+  border-radius: 8px;
+  font-weight: bold;
+  padding: 8px 12px;
+}
+@media (max-width: 700px) {
+  main,
+  footer,
+  aside {
+    left: 8px;
+    width: calc(100vw - 84px);
+    padding: 10px;
+    top: 8px;
+    max-height: 37vh;
+  }
+  footer {
+    top: auto;
+    bottom: 28px;
+  }
+  aside {
+    top: auto;
+    bottom: 8px;
+    max-height: 45vh;
+    background: white;
+  }
+  header {
+    font-size: 18px;
+    margin: 0;
+  }
+  input,
+  button {
+    padding: 6px;
+  }
+}

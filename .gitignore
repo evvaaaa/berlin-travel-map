@@ -4,6 +4,7 @@ __pycache__/
 
 # C extensions
 *.so
+/src/berlin_travel_map/_router.c
 
 # Distribution / packaging
 .Python
@@ -69,3 +70,7 @@ lockfiles/
 
 # ruff cache
 .ruff_cache/
+
+# Local routing inputs and frontend dependencies
+/data/
+/frontend/node_modules/

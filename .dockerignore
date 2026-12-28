@@ -1,0 +1,14 @@
+data
+frontend/node_modules
+frontend/dist
+.venv*
+.git
+**/*.so
+**/_router.c
+**/__pycache__
+**/*.egg-info
+**/_version.py
+*.log
+.copier-env
+.stock
+.template-source

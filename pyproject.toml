@@ -1,23 +1,28 @@
 [build-system]
-requires = ["setuptools>=77.0.3", "setuptools_scm[toml]>=8"]
+requires = ["setuptools>=77.0.3", "setuptools_scm[toml]>=8", "Cython==3.3.2"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "berlin-travel-map"
 classifiers = [
     "Development Status :: 3 - Alpha",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
 ]
 description = "Explore scheduled travel times across Berlin by public transport and on foot."
-dependencies = [] # Add project dependencies here, e.g. ["click", "numpy"]
+dependencies = [
+    "osmium==4.4.0",
+    "scipy==1.18.1",
+    "numpy==2.5.5",
+    "fastapi==0.169.1",
+    "uvicorn==0.58.0",
+]
 dynamic = ["version"]
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 
 [dependency-groups]
 dev = [
@@ -26,6 +31,7 @@ dev = [
     "pytest",
     "pytest-cov",
     "ruff",
+    "scipy-stubs>=1.18.1.3",
     "tox-uv-bare",
     "types-mock",
 ]
@@ -145,3 +151,13 @@ lint.select = [
 # See https://github.com/DiamondLightSource/python-copier-template/issues/154
 # Remove this line to forbid private member access in tests
 "tests/**/*" = ["SLF001"]
+
+[[tool.setuptools.ext-modules]]
+name = "berlin_travel_map._router"
+sources = ["src/berlin_travel_map/_router.pyx"]
+
+[tool.setuptools.package-data]
+berlin_travel_map = ["_router.pyx", "_router.pyi"]
+
+[tool.setuptools.exclude-package-data]
+berlin_travel_map = ["_router.c"]
