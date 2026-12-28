@@ -1,0 +1,17 @@
+# Changes here will be overwritten by Copier
+_commit: 5.6.0
+_src_path: https://github.com/DiamondLightSource/python-copier-template.git
+author_email: evalott100@gmail.com
+author_name: Eva Lott
+description: Explore scheduled travel times across Berlin by public transport and
+    on foot.
+distribution_name: berlin-travel-map
+docker: true
+docs_type: README
+git_platform: github.com
+github_org: evvaaaa
+package_name: berlin_travel_map
+pypi: false
+repo_name: berlin-travel-map
+strict_typing: true
+type_checker: pyright
